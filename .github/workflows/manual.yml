@@ -1,0 +1,18 @@
+name: Weekly Video Render
+on:
+  schedule:
+    - cron: '0 0 * * 0'  # Every Sunday at midnight UTC
+  workflow_dispatch:  # Manual trigger option
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+      - uses: actions/setup-node@main
+      - run: npm i
+      - run: node render-weekly.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-videos
+          path: out/*.mp4
